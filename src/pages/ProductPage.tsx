@@ -4,50 +4,87 @@ import { ProductCard } from "../components/ProductCard";
 import { useProducts } from "../hooks/useProducts";
 
 export function ProductsPage() {
-
     const { products, isLoading, error, refetch } = useProducts();
 
     return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-            <header className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">
-                    Catalogo en Vivo
-                </p>
-                <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
-                Productos Disponibles
-                </h1>
-                </div>
-            {!isLoading && !error && (
-            <span className="inline-flex items-center rounded-full bg-indigo-50 px-3.5 py-1 text-sm font-medium text-indigo-700">
-            {products.length} productos encontrados
-            </span>
-            )}
-        </header>
-        {isLoading && <LoadingGrid />}
+        <main className="storefront">
+            <div className="store-shell">
+                <header className="site-header">
+                    <a className="brand" href="/" aria-label="PixelTech, inicio">
+                        <span className="brand-mark">PT</span>
+                        <span className="brand-name">
+                            PIXEL<span>TECH</span>
+                        </span>
+                    </a>
+                    <div className="header-note">
+                        <span className="status-light" aria-hidden="true" />
+                        Hardware listo para jugar
+                    </div>
+                </header>
 
-        {!isLoading && error && (
-            <ErrorState message={error} onRetry={refetch} />
-        )}
+                <section className="hero" aria-labelledby="hero-title">
+                    <div className="hero-copy">
+                        <p className="eyebrow">01 / TU TIENDA DE HARDWARE</p>
+                        <h1 id="hero-title">
+                            Sube de nivel.
+                            <br />
+                            <span>Pixel a pixel.</span>
+                        </h1>
+                        <p className="hero-description">
+                            Componentes y accesorios para montar un setup a tu medida.
+                            El siguiente nivel empieza aquí.
+                        </p>
+                    </div>
+                    <div className="hero-sticker" aria-hidden="true">
+                        <span className="sticker-icon" aria-hidden="true">+1</span>
+                        <span className="sticker-text">LEVEL<br />UP!</span>
+                    </div>
+                </section>
 
-        {!isLoading && !error && products.length === 0 && (
-            <p className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500">
-                No hay productos registrados en este momento
-            </p>
-        )}
+                <section aria-labelledby="catalog-title">
+                    <div className="catalog-heading">
+                        <div>
+                            <p className="section-kicker">02 / INVENTARIO</p>
+                            <h2 id="catalog-title">Piezas para tu próximo build</h2>
+                        </div>
+                        {!isLoading && !error && (
+                            <span className="product-count">
+                                <span className="count-number">{products.length}</span>
+                                ARTÍCULOS
+                            </span>
+                        )}
+                    </div>
 
-        {!isLoading && !error && products.length > 0 && (
-            <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {products.map((product, index) => (
-                <ProductCard
-                key={product._id ?? product.id ?? index}
-                product={product}
-            />
-            ))}
-            </section>
-        )}
-        </div>
-    </main>
-);
+                    {isLoading && <LoadingGrid />}
+
+                    {!isLoading && error && (
+                        <ErrorState message={error} onRetry={refetch} />
+                    )}
+
+                    {!isLoading && !error && products.length === 0 && (
+                        <p className="empty-state">
+                            No hay productos registrados en este momento.
+                        </p>
+                    )}
+
+                    {!isLoading && !error && products.length > 0 && (
+                        <div className="product-grid">
+                            {products.map((product, index) => (
+                                <ProductCard
+                                    key={product._id ?? product.id ?? index}
+                                    product={product}
+                                    index={index}
+                                />
+                            ))}
+                        </div>
+                    )}
+                </section>
+
+                <footer className="site-footer">
+                    <span>PIXELTECH / HARDWARE PARA SUBIR DE NIVEL</span>
+                    <span>POWERED BY PIXELS + SILICON</span>
+                </footer>
+            </div>
+        </main>
+    );
 }
